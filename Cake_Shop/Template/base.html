@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="shortcut icon" href="{% static 'images/favicon.png' %}" type="image/png">
+
+  <title>Feane</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css">
+  <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+
+<body {% block class %}{% endblock %}>
+
+  <header class="header_section">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="{% url 'Home' %}">Burgger</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+          <span></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item {% block home_status %}{% endblock %}">
+              <a class="nav-link" href="{% url 'Home' %}">Home</a>
+            </li>
+            <li class="nav-item {% block menu_status %}{% endblock %}">
+              <a class="nav-link" href="{% url 'Menu' %}">Menu</a>
+            </li>
+            <li class="nav-item {% block about_status %}{% endblock %}">
+              <a class="nav-link" href="{% url 'About' %}">About</a>
+            </li>
+            <li class="nav-item {% block table_status %}{% endblock %}">
+              <a class="nav-link" href="{% url 'Book_Cake' %}">Book Cake</a>
+            </li>
+            <li class="nav-item {% block feedback_status %}{% endblock %}">
+              <a class="nav-link" href="{% url 'Feedback_Form' %}">Feedback</a>
+            </li>
+          </ul>
+
+          <div class="user_option">
+            {% if user.is_authenticated %}
+              <span style="background-color: #f8c6c6; padding: 5px 10px; border-radius:5px; font-weight:bold;">
+                {{ user.username }}
+              </span>
+              <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+              <button id="cart-button" class="btn btn-primary"><i class="fa fa-shopping-cart"></i> Cart</button>
+            {% else %}
+              <a href="{% url 'login' %}" class="btn order_online">Login</a>
+            {% endif %}
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  {% block slider %}{% endblock %}
+  {% block main %}{% endblock %}
+
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h4>Contact Us</h4>
+          <p>+01 1234567890</p>
+          <p>demo@gmail.com</p>
+        </div>
+        <div class="col-md-4">
+          <h4>Opening Hours</h4>
+          <p>Everyday 10:00 AM - 10:00 PM</p>
+        </div>
+        <div class="col-md-4">
+          <h4>Follow Us</h4>
+          <i class="fa fa-facebook"></i>
+          <i class="fa fa-twitter"></i>
+          <i class="fa fa-instagram"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="{% static 'js/bootstrap.js' %}"></script>
+  <script src="{% static 'js/custom.js' %}"></script>
+
+</body>
+</html>
