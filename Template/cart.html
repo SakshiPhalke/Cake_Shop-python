@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block main %}
+<div class="container mt-5">
+  <h2>🛒 My Cart</h2>
+
+  {% if cart_items %}
+    <table class="table table-bordered mt-3">
+      <tr>
+        <th>Cake</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+      </tr>
+      {% for item in cart_items %}
+      <tr>
+        <td>{{ item.cake.name }}</td>
+        <td>₹{{ item.cake.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.cake.price|add:"0" |floatformat:0 * item.quantity }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <h4 class="text-end">Grand Total: ₹{{ total }}</h4>
+  {% else %}
+    <p>Cart empty आहे 😔</p>
+  {% endif %}
+</div>
+{% endblock %}

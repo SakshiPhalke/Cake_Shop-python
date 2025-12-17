@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %} 
+
+{% block main %}
+<div class="about_section layout_padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="img-box">
+                    <img src="{% static "images/about-img.jpg" %}" alt="About Us Image" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-box">
+                    <h1>About Our Cake Shop</h1>
+                    <p>
+                        Welcome to our cake shop! We create the most delicious and beautifully decorated cakes for every occasion.
+                        From birthdays to weddings, our cakes are made with love and the finest ingredients.
+                    </p>
+                    <p>
+                        Our team is passionate about baking and ensuring every customer leaves with a smile. Quality and taste are our top priorities.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main %}

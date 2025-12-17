@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block home_status %}active{% endblock home_status %}
+
+{% block main %}
+
+<section class="food_section layout_padding-bottom">
+  <div class="container">
+
+    <div class="heading_container heading_center">
+      <h2>Our Menu</h2>
+    </div>
+
+    <div class="hero-banner">
+      <div class="banner-text">
+        <h1>Welcome to Our Cake Shop</h1>
+        <p>Delicious Cakes for Every Celebration!</p>
+      </div>
+    </div>
+
+    <!-- Categories Filter -->
+    <ul class="filters_menu">
+      <li class="active" data-filter="*">All</li>
+      {% for category in list %}
+        <li data-filter=".{{ category.name }}">{{ category.name }}</li>
+      {% endfor %}
+    </ul>
+
+    <!-- Cakes Grid -->
+    <div class="filters-content">
+      <div class="row grid">
+
+        {% for cake in items %}
+        <div class="col-sm-6 col-lg-4 all {{ cake.category.name }}">
+          <div class="box">
+
+            <div class="img-box">
+              {% if cake.image %}
+                <img src="{{ cake.image.url }}" alt="{{ cake.name }}"
+                     style="width:100%; height:250px; object-fit:cover;">
+              {% else %}
+                <img src="{% static 'images/default_cake.jpg' %}" alt="No Image"
+                     style="width:100%; height:250px; object-fit:cover;">
+              {% endif %}
+            </div>
+
+            <div class="detail-box">
+              <h5>{{ cake.name }}</h5>
+              <p>{{ cake.description }}</p>
+
+              <div class="options">
+                <h6>₹{{ cake.price }}</h6>
+
+                <!-- Add to Cart Button -->
+                <button
+                 type="button"
+  class="btn btn-success add-to-cart"
+  data-cake-id="{{ j.id }}">
+  Add to Cart
+                </button>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ADD TO CART SCRIPT ================= -->
+<script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  const csrftoken = getCookie('csrftoken');
+
+  // 🔹 Bind click events
+  document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', function () {
+
+      let cakeID = this.getAttribute('data-cake-id');
+      console.log("Clicked cake id =", cakeID); // debug
+
+      fetch('/add-to-cart/', {
+        method: 'POST',
+        headers: {
+          'X-CSRFToken': csrftoken,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ cake_id: cakeID })
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        window.location.href = "/cart/"; // redirect to cart
+      })
+      .catch(err => console.error(err));
+
+    });
+  });
+
+});
+</script>
+
+</script>
+
+{% endblock main %}
