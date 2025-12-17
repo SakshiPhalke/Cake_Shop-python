@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block home_status %}active{% endblock home_status %}
+
+{% block slider %}
+<section class="slider_section">
+  <div id="customCarousel1" class="carousel slide" data-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-7 col-lg-6">
+              <div class="detail-box">
+                <h1>Fast Food Restaurant</h1>
+                <p>
+                  Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam quisquam esse error unde. Tempora ex doloremque, labore, sunt repellat dolore, iste magni quos nihil ducimus libero ipsam.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <ol class="carousel-indicators">
+        <li data-target="#customCarousel1" data-slide-to="0" class="active"></li>
+      </ol>
+    </div>
+  </div>
+</section>
+{% endblock slider %}
+
+{% block main %}
+
+<!-- Offer Section -->
+<section class="offer_section layout_padding-bottom">
+  <div class="offer_container">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="box">
+            <div class="img-box">
+              <img src="{% static 'images/o1.jpg' %}" alt="">
+            </div>
+            <div class="detail-box">
+              <h5>Tasty Thursdays</h5>
+              <h6><span>20%</span> Off</h6>
+              <a href="#">Order Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="box">
+            <div class="img-box">
+              <img src="{% static 'images/o2.jpg' %}" alt="">
+            </div>
+            <div class="detail-box">
+              <h5>Pizza Days</h5>
+              <h6><span>15%</span> Off</h6>
+              <a href="#">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Food Section -->
+<section class="food_section layout_padding-bottom">
+  <div class="container">
+    <div class="heading_container heading_center">
+      <h2>Our Menu</h2>
+    </div>
+
+    <ul class="filters_menu">
+      <li class="active" data-filter="*">All</li>
+      {% for i in list %}
+        <li data-filter=".{{ i.Category_name }}">{{ i.Category_name }}</li>
+      {% endfor %}
+    </ul>
+
+    <div class="filters-content">
+      <div class="row grid">
+        {% for j in items %}
+        <div class="col-sm-6 col-lg-4 all {{ j.Category }}">
+          <div class="box">
+            <div class="img-box">
+              <img src="/media/{{ j.Image }}" alt="{{ j.Item_name }}">
+            </div>
+            <div class="detail-box">
+              <h5>{{ j.Item_name }}</h5>
+              <p>{{ j.description }}</p>
+              <div class="options">
+                <h6>${{ j.Price }}</h6>
+                <button class="btn btn-success add-to-cart"
+                  data-item-id="{{ j.id }}"
+                  data-item-name="{{ j.Item_name }}"
+                  data-item-price="{{ j.Price }}">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="btn-box">
+      <a href="#">View More</a>
+    </div>
+  </div>
+</section>
+
+<!-- Book Section -->
+<section class="book_section layout_padding">
+  <div class="container">
+    <div class="heading_container">
+      <h2>Book A Table</h2>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="form_container">
+          <form action="{% url 'Book_Cake' %}" method="POST">
+            {% csrf_token %}
+            <input type="text" class="form-control" name="user_name" required placeholder="Your Name">
+            <input type="text" class="form-control" name="phone_number" required placeholder="Phone Number">
+            <input type="email" class="form-control" name="user_email" placeholder="Your Email">
+            <select class="form-control nice-select wide" required name="total_person">
+              <option value="" disabled selected>How many persons?</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+            <input type="date" class="form-control" name="booking_data" required>
+            <div class="btn_box"><button type="submit">Book Now</button></div>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="map_container">
+          <div id="googleMap" style="height:400px;width:100%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Client Section -->
+<section class="client_section layout_padding-bottom">
+  <div class="container">
+    <div class="heading_container heading_center psudo_white_primary mb_45">
+      <h2>What Says Our Customers</h2>
+    </div>
+
+    <div class="carousel-wrap row">
+      <div class="owl-carousel client_owl-carousel">
+        {% for k in review %}
+        <div class="item">
+          <div class="box">
+            <div class="detail-box">
+              <p>{{ k.Description }}</p>
+              <h6>{{ k.User_name }}</h6>
+              <p>Rating: {{ k.Rating }}/5</p>
+            </div>
+            <div class="img-box">
+              <img src="/media/{{ k.Image }}" alt="{{ k.User_name }}" class="box-img">
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock main %}

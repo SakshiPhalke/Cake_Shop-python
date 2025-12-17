@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block class %}class="sub_page"{% endblock class %}
+{% block table_status %}active{% endblock table_status %}
+{% block main %}
+
+<!-- book section -->
+<section class="book_section layout_padding">
+  <div class="container">
+    <div class="heading_container">
+      <h2>Book A Table</h2>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="form_container">
+          <!-- Display messages here -->
+          {% if messages %}
+            <div class="alert alert-info">
+              {% for message in messages %}
+                <p>{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+         <form action="{% url 'Book_Cake' %}" method="POST">
+    {% csrf_token %}
+    <input type="text" class="form-control" name="user_name" required placeholder="Your Name">
+    <input type="text" class="form-control" name="phone_number" required placeholder="Phone Number">
+    <input type="email" class="form-control" name="user_email" placeholder="Your Email">
+    <select class="form-control nice-select wide" required name="total_person">
+        <option value="" disabled selected>How many persons?</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+    </select>
+    <input type="date" class="form-control" name="booking_data" required>
+    <div class="btn_box"><button type="submit">Book Now</button></div>
+</form>
+
+        </div>
+      </div>
+
+      <!-- Google Map section -->
+      <div class="col-md-6">
+        <div class="map_container">
+          <div id="googleMap" style="height: 400px; width: 100%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- end book section -->
+
+<!-- Google Maps API -->
+<script src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key }}&callback=initMap" async defer></script>
+
+<!-- Initialize Google Map -->
+<script>
+function initMap() {
+  var restaurantLocation = { lat: 26.8467, lng: 80.9462 }; // Change coordinates
+  var map = new google.maps.Map(document.getElementById('googleMap'), {
+    zoom: 14,
+    center: restaurantLocation
+  });
+  var marker = new google.maps.Marker({
+    position: restaurantLocation,
+    map: map,
+    title: 'Your Restaurant Name' // Change this
+  });
+}
+</script>
+
+{% endblock main %}
